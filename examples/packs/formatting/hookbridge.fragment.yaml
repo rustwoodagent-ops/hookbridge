@@ -1,0 +1,7 @@
+hooks:
+  - id: format-after-edit
+    event: post-edit
+    order: 100
+    actions:
+      - type: shell
+        run: node ./scripts/demo-formatter.mjs

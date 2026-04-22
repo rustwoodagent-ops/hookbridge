@@ -1,0 +1,10 @@
+hooks:
+  - id: summary-on-task-complete
+    event: task-complete
+    order: 100
+    actions:
+      - type: script
+        path: ./scripts/task-summary.mjs
+        args:
+          - --out
+          - ./.hookbridge/last-summary.md

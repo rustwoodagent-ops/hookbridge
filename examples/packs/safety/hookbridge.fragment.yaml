@@ -1,0 +1,7 @@
+hooks:
+  - id: safety-before-test
+    event: pre-test
+    order: 100
+    actions:
+      - type: script
+        path: ./scripts/safety-check.sh

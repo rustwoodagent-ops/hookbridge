@@ -1,0 +1,42 @@
+version: 1
+
+defaults:
+  cwd: .
+  shell: bash
+  timeout_ms: 300000
+  on_failure: stop
+
+hooks:
+  - id: format-after-edit
+    event: post-edit
+    description: Run the demo formatter after Codex edits
+    order: 100
+    match:
+      files:
+        include:
+          - "**/*.{js,jsx,ts,tsx,json,md,yml,yaml}"
+        exclude:
+          - "dist/**"
+          - "node_modules/**"
+    actions:
+      - type: shell
+        run: node ./scripts/demo-formatter.mjs
+
+  - id: safety-before-test
+    event: pre-test
+    description: Run a repo safety check before tests
+    order: 100
+    actions:
+      - type: script
+        path: ./scripts/safety-check.sh
+
+  - id: summary-on-task-complete
+    event: task-complete
+    description: Generate a markdown summary when a task completes
+    order: 100
+    actions:
+      - type: script
+        path: ./scripts/task-summary.mjs
+        args:
+          - --out
+          - ./.hookbridge/last-summary.md

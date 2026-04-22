@@ -1,0 +1,51 @@
+{
+  "name": "hookbridge",
+  "version": "0.1.0",
+  "description": "Deterministic hooks for Codex workflows.",
+  "type": "module",
+  "bin": {
+    "hookbridge": "./bin/hookbridge.js"
+  },
+  "files": [
+    "bin/hookbridge.js",
+    "src",
+    "templates",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "CONTRIBUTING.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "lint": "node scripts/lint.mjs",
+    "release:check": "node scripts/release-check.mjs",
+    "test": "node --test test/*.test.js",
+    "validate": "node bin/hookbridge.js validate"
+  },
+  "keywords": [
+    "codex",
+    "codex-cli",
+    "hooks",
+    "workflow-automation",
+    "developer-tools",
+    "local-first",
+    "yaml",
+    "deterministic",
+    "repo-tooling"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rustwoodagent-ops/hookbridge.git"
+  },
+  "homepage": "https://github.com/rustwoodagent-ops/hookbridge#readme",
+  "bugs": {
+    "url": "https://github.com/rustwoodagent-ops/hookbridge/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "yaml": "2.8.3"
+  }
+}
